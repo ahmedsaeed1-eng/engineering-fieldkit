@@ -49,7 +49,7 @@ python -m unittest discover -s tests -v
 ```
 
 The validator checks the supplied pack's narrow frontmatter format, skill
-folder naming, required sections, relative Markdown file links, and size.
+folder naming, required sections, relative Markdown file links outside fenced code examples, and size.
 It does not execute skills, inspect their behavior in an agent, assess
 security, or claim compatibility with every client.
 
