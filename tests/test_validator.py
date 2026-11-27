@@ -52,3 +52,9 @@ class ValidatorTests(unittest.TestCase):
             root=Path(tmp)
             self.fixture(root,"# No metadata")
             self.assertTrue(any("frontmatter" in e for e in validate(root)))
+
+    def test_illustrative_fenced_link_is_not_resolved(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.fixture(root,readme="```markdown\n[Illustration](not-a-real-file.md)\n```\n[Actual](skills/sample/SKILL.md)")
+            self.assertEqual(validate(root),[])
