@@ -1,0 +1,54 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from tools.validate_pack import validate
+
+VALID = """---
+name: sample
+description: Example checker.
+---
+## Workflow
+- Do an example.
+## Example
+An illustrative change.
+## Acceptance gate
+Check expected behavior.
+"""
+
+class ValidatorTests(unittest.TestCase):
+    def test_real_pack(self):
+        self.assertEqual(validate(Path(__file__).resolve().parents[1]),[])
+    def fixture(self, root, content=VALID, readme="[Example](skills/sample/SKILL.md)"):
+        folder=root/"skills"/"sample"
+        folder.mkdir(parents=True)
+        path=folder/"SKILL.md"
+        path.write_text(content)
+        (root/"README.md").write_text(readme)
+        return path
+    def test_metadata(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.fixture(root,VALID.replace("name: sample","name: bad_name"))
+            self.assertTrue(any("name" in e for e in validate(root)))
+    def test_links(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.fixture(root,readme="[Missing](not-here.md) [Outside](../outside.md)")
+            errors=validate(root)
+            self.assertTrue(any("missing local link" in e for e in errors))
+            self.assertTrue(any("leaves pack" in e for e in errors))
+    def test_empty_acceptance(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.fixture(root,VALID.replace("Check expected behavior.",""))
+            self.assertTrue(any("empty ## Acceptance gate" in e for e in validate(root)))
+    def test_external_links_not_retrieved(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.fixture(root,readme="[External](https://example.invalid/nonexistent)")
+            self.assertEqual(validate(root),[])
+    def test_missing_frontmatter(self):
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            self.fixture(root,"# No metadata")
+            self.assertTrue(any("frontmatter" in e for e in validate(root)))
