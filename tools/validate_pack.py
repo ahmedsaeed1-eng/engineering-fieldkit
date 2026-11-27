@@ -65,7 +65,17 @@ def validate(root: Path) -> list[str]:
                     findings.append(f"{label}: missing {heading}")
                 elif not any(v.strip() and not v.startswith("#") for v in body[body.index(heading)+1:next((i for i in range(body.index(heading)+1,len(body)) if body[i].startswith("## ")),len(body))]):
                     findings.append(f"{label}: empty {heading}")
-        for target in LINK.findall(source):
+        prose=[]
+        fence=None
+        for line in lines:
+            stripped=line.lstrip()
+            marker = re.match(r"^(`{3,}|~{3,})", stripped)
+            if marker and (fence is None or (marker.group()[0]==fence[0] and len(marker.group())>=len(fence))):
+                fence=marker.group() if fence is None else None
+                continue
+            if fence is None:
+                prose.append(line)
+        for target in LINK.findall("\n".join(prose)):
             if target.startswith("#") or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:",target):
                 continue
             # Only check existence beneath the explicitly supplied root.
