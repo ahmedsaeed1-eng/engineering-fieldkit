@@ -9,8 +9,8 @@ integration, network or executable agent.
 
 [![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/engineering-fieldkit?style=flat-square&color=e1a642)](https://github.com/ahmedsaeed1-eng/engineering-fieldkit/stargazers) [![Pack validation](https://github.com/ahmedsaeed1-eng/engineering-fieldkit/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmedsaeed1-eng/engineering-fieldkit/actions/workflows/ci.yml)
 
-| <img src="https://img.shields.io/badge/Fieldkit-7%20skills-78583e?style=for-the-badge" alt="Seven skills"> | <img src="https://img.shields.io/badge/Validator-offline-25857d?style=for-the-badge" alt="Offline validator"> | <img src="https://img.shields.io/badge/License-MIT-6758a6?style=for-the-badge" alt="MIT license"> |
-| :---: | :---: | :---: |
+| <img src="https://img.shields.io/badge/Fieldkit-7%20skills-78583e?style=for-the-badge" alt="Seven skills"> | <img src="https://img.shields.io/badge/Validator-offline-25857d?style=for-the-badge" alt="Offline validator"> | <img src="https://img.shields.io/badge/License-MIT-6758a6?style=for-the-badge" alt="MIT license"> | <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Optional validator requires Python 3.10+"> |
+| :---: | :---: | :---: | :---: |
 
 ## Index cards
 
