@@ -1,6 +1,9 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+import json
+import subprocess
+import sys
 from tools.validate_pack import validate
 
 VALID = """---
@@ -58,3 +61,21 @@ class ValidatorTests(unittest.TestCase):
             root=Path(tmp)
             self.fixture(root,readme="```markdown\n[Illustration](not-a-real-file.md)\n```\n[Actual](skills/sample/SKILL.md)")
             self.assertEqual(validate(root),[])
+
+    def test_json_cli_reports_valid_and_invalid_packs(self):
+        script = Path(__file__).resolve().parents[1] / "tools" / "validate_pack.py"
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.fixture(root)
+            command = [sys.executable, str(script), str(root), "--json"]
+            result = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 0)
+            self.assertEqual(json.loads(result.stdout), {
+                "schema_version": 1, "valid": True, "findings": []
+            })
+            (root / "README.md").write_text("[Missing](sample.md)")
+            result = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 1)
+            report = json.loads(result.stdout)
+            self.assertFalse(report["valid"])
+            self.assertIn("README.md: missing local link sample.md", report["findings"])
