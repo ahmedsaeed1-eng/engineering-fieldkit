@@ -45,6 +45,7 @@ Run these from the project root:
 
 ```sh
 python tools/validate_pack.py
+python tools/validate_pack.py --json
 python -m unittest discover -s tests -v
 ```
 
@@ -58,3 +59,6 @@ security, or claim compatibility with every client.
 These are independent workflow documents, not an automated engineering agent.
 No automatic access, commands, or permissions are granted by a skill.
 The pack is available under [MIT](LICENSE). See [credits](THIRD_PARTY.md).
+
+For automation, `--json` emits schema version 1 with `valid` and a list of
+`findings`. The exit status remains 0 for a valid pack and 1 for findings.

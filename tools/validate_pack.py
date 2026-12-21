@@ -1,6 +1,7 @@
 """Validate local Fieldkit documents without executing them or reading linked contents."""
 from pathlib import Path
 import argparse
+import json
 import re
 
 LIMIT = 32 * 1024
@@ -89,8 +90,12 @@ def validate(root: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root",nargs="?",type=Path,default=Path(__file__).resolve().parent.parent)
+    parser.add_argument("--json", action="store_true", help="Emit a versioned JSON report")
     args = parser.parse_args()
     findings = validate(args.root)
+    if args.json:
+        print(json.dumps({"schema_version": 1, "valid": not findings, "findings": findings}))
+        return int(bool(findings))
     if findings:
         for finding in findings:
             print(finding)
